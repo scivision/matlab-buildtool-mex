@@ -92,8 +92,10 @@ A frequent issue on Linux systems is failure to link with libstdc++.so.6 correct
 Depending on the particular Matlab version and system libstdc++, putting Matlab libstdc++ first in LD_LIBRARY_PATH may help:
 
 ```sh
-LD_LIBRARY_PATH=<matlab_root>/sys/os/glnxa64/ buildtool test:mex
+LD_LIBRARY_PATH=<matlab_root>/sys/os/libcxx/glnxa64/:<matlab_root>/sys/os/glnxa64/ buildtool test:mex
 ```
+
+MATLAB R2027a added the `<matlab_root>/sys/os/libcxx/glnxa64/` directory for its own version of libstdc++.so
 
 or for Ubuntu 24.04 like:
 

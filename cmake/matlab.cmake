@@ -56,11 +56,11 @@ elseif(WIN32)
   )
 else()
   set_property(TEST ${test_names} PROPERTY
-  ENVIRONMENT_MODIFICATION "LD_LIBRARY_PATH=path_list_prepend:${Matlab_BINARIES_DIR}:${Matlab_EXTERN_BINARIES_DIR}:${Matlab_ROOT_DIR}/sys/os/glnxa64;PATH=path_list_prepend:${Matlab_ROOT_DIR}/bin"
+  ENVIRONMENT_MODIFICATION "LD_LIBRARY_PATH=path_list_prepend:${Matlab_BINARIES_DIR}:${Matlab_EXTERN_BINARIES_DIR}:${Matlab_ROOT_DIR}/sys/os/libcxx/glnxa64/:${Matlab_ROOT_DIR}/sys/os/glnxa64;PATH=path_list_prepend:${Matlab_ROOT_DIR}/bin"
   )
 endif()
 
-endfunction(matlab_libpath)
+endfunction()
 
 
 function(check_mex lang src_file)
@@ -96,7 +96,7 @@ else()
   set(Matlab_mex_${lang} false CACHE BOOL "Matlab Mex ${lang} not working")
 endif()
 
-endfunction(check_mex)
+endfunction()
 
 
 # set(CMAKE_REQUIRED_LIBRARIES ${Matlab_LIBRARIES} ${CMAKE_THREAD_LIBS_INIT})

@@ -16,14 +16,15 @@ import matlab.unittest.constraints.IsFolder
 
 tc.cwd = fileparts(mfilename("fullpath"));
 
+arch = computer('arch');
 % sets env vars DYLD_LIBRARY_PATH, LD_LIBRARY_PATH, PATH, etc.
 matlab_bin = fullfile(matlabroot, "bin");
 tc.assertThat(matlab_bin, IsFolder)
 
-matlab_extern_bin = fullfile(matlabroot, "extern/bin", computer("arch"));
+matlab_extern_bin = fullfile(matlabroot, "extern/bin", arch);
 tc.assertThat(matlab_extern_bin, IsFolder)
 
-matlab_arch_bin = fullfile(matlab_bin, computer("arch"));
+matlab_arch_bin = fullfile(matlab_bin, arch);
 tc.assertThat(matlab_arch_bin, IsFolder)
 
 newpath = join([matlab_bin, getenv("PATH")], pathsep);
@@ -32,9 +33,10 @@ tc.envs = dictionary(PATH=newpath);
 if ismac
   tc.envs("dummy_LIBRARY_PATH") = join([matlab_extern_bin, matlab_arch_bin], pathsep);
 elseif isunix
-  linux_sys = fullfile(matlabroot, "sys/os", computer("arch"));
+  linux_sys = fullfile(matlabroot, "sys/os", arch);
+  linux_libcxx = fullfile(matlabroot, "sys/os/libcxx", arch); % R2027a
 
-  tc.envs("LD_LIBRARY_PATH") = join([matlab_arch_bin, matlab_extern_bin, linux_sys], pathsep);
+  tc.envs("LD_LIBRARY_PATH") = join([matlab_arch_bin, matlab_extern_bin, linux_libcxx, linux_sys], pathsep);
 elseif ispc
   tc.envs("PATH") = join([matlab_arch_bin, matlab_extern_bin, newpath], pathsep);
 end
