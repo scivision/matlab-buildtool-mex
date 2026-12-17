@@ -1,0 +1,11 @@
+name = "DemoBuildtool"
+
+[[package]]
+display-name = "MATLAB Buildtool demos"
+release-compatibility = ">=R2024b"
+
+[project]
+summary = "Demonstrate MATLAB buildtool with MEX and Engine targets"
+
+[project.labels.Classification]
+Test = ["**/engine", "**/mex"]
