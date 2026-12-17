@@ -73,9 +73,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         matlab: [latest]
-        include:
-        - os: ubuntu-latest
-          matlab: R2024b
+# Older Matlab needs special LD_LIBRARY_PATH etc. for MEX with Ubuntu 26.04, not worth us diagnosing for user corner case
+# it's a straightforward user configuration issue common for Linux.
 
     runs-on: ${{ matrix.os }}
 

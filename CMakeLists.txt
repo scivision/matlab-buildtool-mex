@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.22...4.4)
+cmake_minimum_required(VERSION 3.22...4.5)
 # 3.22 ENVIRONMENT_MODIFICATION and FindMatlab new targets
 
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_BINARY_DIR)
